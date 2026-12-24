@@ -18,6 +18,7 @@ namespace ExtraCardMod.Cards
             UnityEngine.Debug.Log($"[{ExtraCardMod.ModInitials}][Card] {GetTitle()} has been setup.");
             block.autoBlock = true;
             block.cdAdd = -0.15f;
+            statModifiers.health = 0.8f;
         }
         public override void OnAddCard(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
         {
@@ -45,7 +46,7 @@ namespace ExtraCardMod.Cards
         }
         protected override CardInfo.Rarity GetRarity()
         {
-            return CardInfo.Rarity.Common;
+            return CardInfo.Rarity.Rare;
         }
         protected override CardInfoStat[] GetStats()
         {
@@ -54,6 +55,13 @@ namespace ExtraCardMod.Cards
                 new CardInfoStat()
                 {
                     positive = false,
+                    stat = "Health",
+                    amount = "-20%",
+                    simepleAmount = CardInfoStat.SimpleAmount.notAssigned
+                },
+                new CardInfoStat()
+                {
+                    positive = true,
                     stat = "Block Cooldown",
                     amount = "-0.15s",
                     simepleAmount = CardInfoStat.SimpleAmount.notAssigned

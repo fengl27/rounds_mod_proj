@@ -39,6 +39,7 @@ namespace ExtraCardMod
             CustomCard.BuildCard<EvasiveManeuvers>();
             CustomCard.BuildCard<UltraInstinct>();
             CustomCard.BuildCard<Slug>();
+            CustomCard.BuildCard<DefensiveSniping>();
             /*
             var harmony = new Harmony(ModId);
             harmony.PatchAll();
